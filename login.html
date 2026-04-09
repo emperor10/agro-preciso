@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agro Preciso — Login</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: #f4f5f7;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .login-card {
+        display: flex;
+        width: 700px;
+        max-width: 96vw;
+        min-height: 400px;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.09);
+      }
+
+      /* ===== LEFT GREEN PANEL ===== */
+      .login-left {
+        width: 240px;
+        min-width: 240px;
+        background: #0f6e56;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+        text-align: center;
+      }
+
+      /*
+      The logo circle shows either:
+      - Your uploaded company logo image
+      - Or the letters "AP" if no logo uploaded yet
+    */
+      .logo-circle {
+        width: 100px;
+        height: 80px;
+        border-radius: 12px; /* square-ish instead of circle */
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+
+      .logo-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        mix-blend-mode: screen;
+        padding: 6px;
+      }
+
+      .logo-initials {
+        font-size: 26px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .brand-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 6px;
+        line-height: 1.3;
+      }
+
+      .brand-tagline {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+
+      /* ===== RIGHT FORM PANEL ===== */
+      .login-right {
+        flex: 1;
+        padding: 40px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .login-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 4px;
+      }
+
+      .login-sub {
+        font-size: 13px;
+        color: #6b6b6b;
+        margin-bottom: 28px;
+      }
+
+      /*
+      Error box — hidden by default.
+      JavaScript makes it visible when login fails.
+    */
+      .error-box {
+        background: #fcebeb;
+        color: #a32d2d;
+        border: 1px solid #f09595;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 13px;
+        margin-bottom: 16px;
+        display: none;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 6px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid rgba(0, 0, 0, 0.14);
+        border-radius: 8px;
+        font-size: 14px;
+        color: #1a1a1a;
+        background: #fafafa;
+        outline: none;
+        transition: border-color 0.15s;
+      }
+
+      .form-input:focus {
+        border-color: #1d9e75;
+        background: #fff;
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 11px;
+        background: #0f6e56;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 4px;
+        transition: background 0.15s;
+      }
+
+      .btn-login:hover {
+        background: #1d9e75;
+      }
+
+      .login-hint {
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        margin-top: 16px;
+        line-height: 1.8;
+      }
+
+      .hint-pill {
+        background: #f0f0f0;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 12px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <!-- LEFT: Green branded panel -->
+      <div class="login-left">
+        <!-- Logo: shows uploaded image or "AP" initials -->
+        <div class="logo-circle" id="logo-circle">
+          <span class="logo-initials">AP</span>
+        </div>
+
+        <div class="brand-name">Agro Preciso Ltd</div>
+        <div class="brand-tagline">
+          Farm Equipment &amp; Tools<br />Inventory System
+        </div>
+      </div>
+
+      <!-- RIGHT: Login form -->
+      <div class="login-right">
+        <h1 class="login-title">Welcome back</h1>
+        <p class="login-sub">Sign in to your inventory account</p>
+
+        <!-- This div becomes visible when login fails -->
+        <div class="error-box" id="error-box">
+          Incorrect username or password. Please try again.
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            id="username-input"
+            class="form-input"
+            placeholder="Enter your username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input
+            type="password"
+            id="password-input"
+            class="form-input"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <button class="btn-login" id="login-btn">Sign in</button>
+
+        <p class="login-hint">
+          Default credentials &nbsp;·&nbsp; Username:
+          <span class="hint-pill">admin</span> &nbsp; Password:
+          <span class="hint-pill">agro2024</span>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // ============================================================
+      // Load users — checks localStorage first (users created in app),
+      // then falls back to hardcoded defaults if nothing saved yet.
+      // ============================================================
+      function getLoginUsers() {
+        var saved = localStorage.getItem("ap_users");
+        if (saved) {
+          return JSON.parse(saved);
+        }
+        // Fallback defaults (before any user is created in the app)
+        return [
+          { username: "admin", password: "agro2024", role: "Admin" },
+          { username: "manager", password: "agro1234", role: "Manager" },
+          { username: "staff", password: "staff123", role: "Staff" },
+        ];
+      }
+
+      function loadLogo() {
+        var savedLogo = localStorage.getItem("ap_logo");
+        var circle = document.getElementById("logo-circle");
+        if (savedLogo) {
+          circle.innerHTML =
+            '<img src="' + savedLogo + '" alt="Company logo"/>';
+        }
+      }
+
+      function handleLogin() {
+        var username = document.getElementById("username-input").value.trim();
+        var password = document.getElementById("password-input").value;
+        var errorBox = document.getElementById("error-box");
+
+        errorBox.style.display = "none";
+
+        var users = getLoginUsers();
+
+        var matchedUser = users.find(function (u) {
+          // Only allow active users to log in
+          var isActive = !u.status || u.status === "active";
+          return u.username === username && u.password === password && isActive;
+        });
+
+        if (matchedUser) {
+          localStorage.setItem("ap_logged_in", "true");
+          localStorage.setItem("ap_user", JSON.stringify(matchedUser));
+          window.location.href = "/agro-preciso/index.html";
+        } else {
+          errorBox.style.display = "block";
+          document.getElementById("password-input").value = "";
+        }
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") handleLogin();
+      });
+
+      document
+        .getElementById("login-btn")
+        .addEventListener("click", handleLogin);
+
+      loadLogo();
+    </script>
+  </body>
+</html>

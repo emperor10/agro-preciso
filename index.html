@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agro Preciso Ltd</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  </head>
+  <body>
+    <!-- THE WHOLE APP LIVES INSIDE THIS ONE DIV -->
+    <div class="app-shell">
+      <!-- ===== LEFT SIDEBAR ===== -->
+      <aside class="sidebar">
+        <!-- Company logo area -->
+        <div class="sidebar-logo">
+          <h1 class="logo-title">Agro Preciso</h1>
+          <p class="logo-sub">Inventory System</p>
+        </div>
+
+        <!-- Navigation links -->
+        <nav class="sidebar-nav">
+          <a href="#" class="nav-item active" data-page="dashboard">
+            <span class="nav-label">Dashboard</span>
+          </a>
+          <a href="#" class="nav-item" data-page="products">
+            <span class="nav-label">Products</span>
+          </a>
+          <a href="#" class="nav-item" data-page="sales">
+            <span class="nav-label">Sales / Cart</span>
+          </a>
+          <a href="#" class="nav-item" data-page="analytics">
+            <span class="nav-label">Analytics</span>
+          </a>
+          <a href="#" class="nav-item" data-page="receipts">
+            <span class="nav-label">Receipts</span>
+          </a>
+          <a href="#" class="nav-item" data-page="suppliers">
+            <span class="nav-label">Suppliers</span>
+          </a>
+          <a href="#" class="nav-item" data-page="users">
+            <span class="nav-label">Users</span>
+          </a>
+        </nav>
+
+        <!-- Logged-in user at the bottom -->
+        <div class="sidebar-footer">
+          <!--
+    This file input is invisible.
+    Clicking the logo box below triggers it via JavaScript.
+    accept="image/*" means only image files are allowed.
+  -->
+          <input
+            type="file"
+            id="logo-upload-input"
+            accept="image/*"
+            style="display: none"
+          />
+
+          <!--
+    The logo box — shows uploaded image or "AP" text.
+    title="..." shows a tooltip when user hovers over it.
+  -->
+          <div
+            id="sidebar-logo-box"
+            class="sidebar-logo-box"
+            title="Click to upload logo"
+          >
+            AP
+          </div>
+
+          <div class="user-info">
+            <div class="user-avatar">AD</div>
+            <span class="user-name">Admin</span>
+          </div>
+
+          <button id="logout-btn">Logout</button>
+        </div>
+      </aside>
+      <!-- ===== END SIDEBAR ===== -->
+
+      <!-- ===== RIGHT MAIN AREA ===== -->
+      <main class="main-content">
+        <!-- Top bar (title + date) -->
+        <div class="topbar">
+          <h2 id="page-title">Dashboard</h2>
+
+          <div class="topbar-right">
+            <!-- Dark mode toggle -->
+            <button
+              id="dark-mode-btn"
+              class="icon-btn"
+              title="Toggle dark mode"
+            >
+              <span id="dark-mode-icon">🌙</span>
+            </button>
+
+            <!-- Notification bell -->
+            <div class="notif-wrapper">
+              <button id="notif-btn" class="icon-btn" title="Restock alerts">
+                🔔
+                <span id="notif-badge" class="notif-badge hidden">0</span>
+              </button>
+              <!-- Dropdown panel -->
+              <div id="notif-panel" class="notif-panel hidden">
+                <div class="notif-header">Restock alerts</div>
+                <div id="notif-list">
+                  <!-- Items inserted by JavaScript -->
+                </div>
+              </div>
+            </div>
+
+            <span id="current-date"></span>
+          </div>
+        </div>
+
+        <!-- Page sections (only one shows at a time) -->
+        <div class="page-content">
+          <!-- DASHBOARD PAGE -->
+          <section id="page-dashboard" class="page active">
+            <!-- 4 KPI cards -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <p class="kpi-label">Total products</p>
+                <p class="kpi-value" id="kpi-total">0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Today's sales</p>
+                <p class="kpi-value" id="kpi-sales">₦0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Low stock items</p>
+                <p class="kpi-value" id="kpi-low">0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Monthly revenue</p>
+                <p class="kpi-value" id="kpi-revenue">₦0</p>
+              </div>
+            </div>
+
+            <!-- Bottom two-column row -->
+            <div class="dashboard-bottom">
+              <div class="card">
+                <h3 class="card-title">Best selling products</h3>
+                <div id="best-sellers">
+                  <p style="color: var(--text-muted)">No sales yet.</p>
+                </div>
+              </div>
+              <div class="card">
+                <h3 class="card-title">Stock levels</h3>
+                <div id="stock-levels">
+                  <p style="color: var(--text-muted)">No products yet.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRODUCTS PAGE -->
+          <section id="page-products" class="page">
+            <!-- Toolbar: search + add button -->
+            <div class="toolbar">
+              <input
+                type="text"
+                id="product-search"
+                class="search-input"
+                placeholder="Search products..."
+              />
+              <button id="open-add-modal" class="btn-primary">
+                + Add product
+              </button>
+            </div>
+
+            <!-- Product table -->
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Product name</th>
+                    <th>Category</th>
+                    <th>Price (₦)</th>
+                    <th>Qty</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="product-table-body">
+                  <!-- Rows inserted by JavaScript -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Add / Edit Modal (hidden by default) -->
+            <div id="product-modal" class="modal-overlay hidden">
+              <div class="modal-box">
+                <h3 id="modal-title" class="modal-heading">Add new product</h3>
+
+                <!-- Hidden input — stores the ID when editing -->
+                <input type="hidden" id="edit-product-id" />
+
+                <div class="form-group">
+                  <label class="form-label">Product name</label>
+                  <input
+                    type="text"
+                    id="input-name"
+                    class="form-input"
+                    placeholder='e.g. Tractor tyre (18")'
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <input
+                    type="text"
+                    id="input-category"
+                    class="form-input"
+                    placeholder="e.g. Tyres & wheels"
+                  />
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Price (₦)</label>
+                    <input
+                      type="number"
+                      id="input-price"
+                      class="form-input"
+                      placeholder="45000"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Quantity</label>
+                    <input
+                      type="number"
+                      id="input-qty"
+                      class="form-input"
+                      placeholder="10"
+                    />
+                  </div>
+                </div>
+
+                <div class="modal-footer">
+                  <button id="close-modal" class="btn-secondary">Cancel</button>
+                  <button id="save-product" class="btn-primary">
+                    Save product
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SALES PAGE -->
+          <section id="page-sales" class="page">
+            <div class="sales-layout">
+              <!-- LEFT: Product picker -->
+              <div class="products-panel">
+                <div class="panel-header">Select products</div>
+                <div class="panel-search">
+                  <input
+                    type="text"
+                    id="sales-search"
+                    class="search-input"
+                    placeholder="Search products to add..."
+                  />
+                </div>
+                <div id="sales-product-grid" class="sales-product-grid">
+                  <!-- Product cards inserted by JavaScript -->
+                </div>
+              </div>
+
+              <!-- RIGHT: Cart + Receipt -->
+              <div class="cart-panel">
+                <!-- Cart box -->
+                <div class="cart-box">
+                  <div class="panel-header">Cart</div>
+                  <div id="cart-items" class="cart-items">
+                    <p class="empty-msg">
+                      No items yet. Click a product to add it.
+                    </p>
+                  </div>
+                  <div class="cart-summary">
+                    <div class="summary-row">
+                      <span>Items</span>
+                      <span id="cart-count">0</span>
+                    </div>
+                    <div class="summary-total">
+                      <span>Total</span>
+                      <span id="cart-total">₦0</span>
+                    </div>
+                    <button
+                      id="checkout-btn"
+                      class="btn-primary"
+                      style="width: 100%; margin-top: 10px"
+                    >
+                      Checkout &amp; print receipt
+                    </button>
+                    <button
+                      id="clear-cart-btn"
+                      class="btn-secondary"
+                      style="width: 100%; margin-top: 6px"
+                    >
+                      Clear cart
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Receipt box (hidden until checkout) -->
+                <div id="receipt-box" class="receipt-box hidden">
+                  <div id="receipt-content">
+                    <!-- Receipt HTML inserted by JavaScript -->
+                  </div>
+                  <div class="receipt-actions">
+                    <button id="print-btn" class="btn-primary">
+                      Print receipt
+                    </button>
+                    <button id="new-sale-btn" class="btn-secondary">
+                      New sale
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ANALYTICS PAGE -->
+          <section id="page-analytics" class="page">
+            <!-- Top KPI summary row -->
+            <div class="analytics-kpi-row">
+              <div class="kpi-card">
+                <p class="kpi-label">Total revenue</p>
+                <p class="kpi-value" id="an-total-revenue">₦0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Total orders</p>
+                <p class="kpi-value" id="an-total-orders">0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Avg. order value</p>
+                <p class="kpi-value" id="an-avg-order">₦0</p>
+              </div>
+            </div>
+
+            <!-- Two bar charts side by side -->
+            <div class="analytics-charts-row">
+              <!-- Best selling products -->
+              <div class="card">
+                <h3 class="card-title">Best selling products</h3>
+                <div id="best-sellers-chart">
+                  <p class="empty-msg">No sales data yet.</p>
+                </div>
+              </div>
+
+              <!-- Revenue by category -->
+              <div class="card">
+                <h3 class="card-title">Revenue by category</h3>
+                <div id="category-chart">
+                  <p class="empty-msg">No sales data yet.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Monthly revenue Chart.js bar chart -->
+            <div class="card" style="margin-bottom: 16px">
+              <h3 class="card-title">Monthly revenue</h3>
+              <div style="position: relative; height: 220px">
+                <canvas
+                  id="monthly-chart"
+                  role="img"
+                  aria-label="Bar chart showing monthly revenue for Agro Preciso"
+                >
+                </canvas>
+              </div>
+            </div>
+
+            <!-- Sales history table + export -->
+            <div class="card">
+              <div class="analytics-table-header">
+                <h3 class="card-title" style="margin: 0">Sales history</h3>
+                <button id="export-csv-btn" class="btn-secondary">
+                  Export CSV
+                </button>
+              </div>
+              <div class="table-wrapper" style="border: none; border-radius: 0">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Receipt #</th>
+                      <th>Date</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sales-history-body">
+                    <!-- Rows inserted by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- RECEIPTS PAGE -->
+          <section id="page-receipts" class="page">
+            <!-- Search + filter toolbar -->
+            <div class="toolbar">
+              <input
+                type="text"
+                id="receipt-search"
+                class="search-input"
+                placeholder="Search by receipt number or date..."
+              />
+              <button id="clear-receipts-btn" class="btn-secondary">
+                Clear all history
+              </button>
+            </div>
+
+            <!-- Summary strip -->
+            <div class="receipt-summary-strip">
+              <div class="kpi-card">
+                <p class="kpi-label">Total receipts</p>
+                <p class="kpi-value" id="rec-total-count">0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Total revenue</p>
+                <p class="kpi-value" id="rec-total-revenue">₦0</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label">Latest sale</p>
+                <p class="kpi-value" id="rec-latest-date">—</p>
+              </div>
+            </div>
+
+            <!-- Receipts list -->
+            <div id="receipts-list">
+              <!-- Receipt cards inserted by JavaScript -->
+            </div>
+
+            <!-- Reprint modal -->
+            <div id="reprint-modal" class="modal-overlay hidden">
+              <div class="modal-box" style="max-width: 420px">
+                <h3 class="modal-heading">Receipt</h3>
+                <div id="reprint-content">
+                  <!-- Receipt content inserted by JavaScript -->
+                </div>
+                <div class="modal-footer">
+                  <button id="close-reprint-btn" class="btn-secondary">
+                    Close
+                  </button>
+                  <button id="do-reprint-btn" class="btn-primary">Print</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUPPLIERS PAGE -->
+          <section id="page-suppliers" class="page">
+            <div class="toolbar">
+              <h3 style="flex: 1; font-size: 15px; font-weight: 600">
+                Supplier Log
+              </h3>
+              <button id="open-supplier-modal" class="btn-primary">
+                + Add supplier
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Supplier name</th>
+                    <th>Product supplied</th>
+                    <th>Phone</th>
+                    <th>Last delivery</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="supplier-table-body"></tbody>
+              </table>
+            </div>
+
+            <!-- Supplier Modal -->
+            <div id="supplier-modal" class="modal-overlay hidden">
+              <div class="modal-box">
+                <h3 id="supplier-modal-title" class="modal-heading">
+                  Add supplier
+                </h3>
+                <input type="hidden" id="edit-supplier-id" />
+
+                <div class="form-group">
+                  <label class="form-label">Supplier name</label>
+                  <input
+                    type="text"
+                    id="sup-name"
+                    class="form-input"
+                    placeholder="e.g. Lagos Farm Supplies Ltd"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Product supplied</label>
+                  <input
+                    type="text"
+                    id="sup-product"
+                    class="form-input"
+                    placeholder="e.g. Tractor tyres, pumps"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone number</label>
+                  <input
+                    type="text"
+                    id="sup-phone"
+                    class="form-input"
+                    placeholder="e.g. 08012345678"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Last delivery date</label>
+                  <input type="date" id="sup-date" class="form-input" />
+                </div>
+
+                <div class="modal-footer">
+                  <button id="close-supplier-modal" class="btn-secondary">
+                    Cancel
+                  </button>
+                  <button id="save-supplier-btn" class="btn-primary">
+                    Save supplier
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <!-- USERS PAGE -->
+          <section id="page-users" class="page">
+            <div class="toolbar">
+              <input
+                type="text"
+                id="user-search"
+                class="search-input"
+                placeholder="Search users..."
+              />
+              <button id="open-user-modal" class="btn-primary">
+                + Add user
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="user-table-body"></tbody>
+              </table>
+            </div>
+
+            <!-- User Modal -->
+            <div id="user-modal" class="modal-overlay hidden">
+              <div class="modal-box">
+                <h3 id="user-modal-title" class="modal-heading">Add user</h3>
+                <input type="hidden" id="edit-user-id" />
+
+                <div class="form-group">
+                  <label class="form-label">Username</label>
+                  <input
+                    type="text"
+                    id="user-input-name"
+                    class="form-input"
+                    placeholder="e.g. john_staff"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input
+                    type="password"
+                    id="user-input-password"
+                    class="form-input"
+                    placeholder="Enter password"
+                  />
+                  <p
+                    style="
+                      font-size: 11px;
+                      color: var(--text-muted);
+                      margin-top: 4px;
+                    "
+                  >
+                    Leave blank when editing to keep existing password.
+                  </p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Role</label>
+                  <select id="user-input-role" class="form-input">
+                    <option value="Admin">Admin</option>
+                    <option value="Manager">Manager</option>
+                    <option value="Staff">Staff</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Status</label>
+                  <select id="user-input-status" class="form-input">
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                  </select>
+                </div>
+
+                <div class="modal-footer">
+                  <button id="close-user-modal" class="btn-secondary">
+                    Cancel
+                  </button>
+                  <button id="save-user-btn" class="btn-primary">
+                    Save user
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <!-- end page-content -->
+      </main>
+      <!-- ===== END MAIN AREA ===== -->
+    </div>
+    <!-- end app-shell -->
+
+    <script src="app.js"></script>
+  </body>
+</html>

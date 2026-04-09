@@ -1,0 +1,1108 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --green-dark: #0f6e56;
+  --green-mid: #1d9e75;
+  --green-light: #e1f5ee;
+  --text-primary: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --bg-page: #f4f5f7;
+  --bg-card: #ffffff;
+  --border: rgba(0, 0, 0, 0.09);
+  --sidebar-w: 190px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+/* ===== APP SHELL — THE TWO-COLUMN LAYOUT ===== */
+/*
+  display:flex means children sit SIDE BY SIDE.
+  height:100vh means it fills the full browser window height.
+*/
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  width: var(--sidebar-w);
+  min-width: var(--sidebar-w);
+  background: var(--green-dark);
+  display: flex;
+  flex-direction: column; /* stack children top to bottom */
+  height: 100%;
+}
+
+.sidebar-logo {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.logo-sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== NAV LINKS ===== */
+.sidebar-nav {
+  flex: 1; /* takes all leftover space, pushing footer to bottom */
+  padding: 12px 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.15s;
+  border-left: 3px solid transparent; /* invisible border by default */
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* Active = highlighted with left border + brighter background */
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-left-color: #9fe1cb; /* light green accent */
+}
+
+/* ===== SIDEBAR FOOTER ===== */
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.user-name {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+#logout-btn {
+  width: 100%;
+  padding: 7px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+#logout-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.main-content {
+  flex: 1; /* takes ALL remaining width after the sidebar */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.topbar span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ===== PAGE CONTENT (scrollable) ===== */
+.page-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+/* Only the .active section is visible */
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+/* ===== KPI CARDS ===== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ===== DASHBOARD BOTTOM ROW ===== */
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+/* ===== TOOLBAR ===== */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--green-mid);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  padding: 8px 16px;
+  background: var(--green-dark);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: var(--green-mid);
+}
+
+.btn-secondary {
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-page);
+}
+
+/* ===== TABLE ===== */
+.table-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tr:hover td {
+  background: #f9fafb;
+}
+
+/* ===== STATUS BADGES ===== */
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge-in {
+  background: #eaf3de;
+  color: #3b6d11;
+}
+.badge-low {
+  background: #faeeda;
+  color: #854f0b;
+}
+.badge-out {
+  background: #fcebeb;
+  color: #a32d2d;
+}
+
+/* ===== ACTION BUTTONS (inside table) ===== */
+.btn-edit {
+  padding: 4px 10px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-right: 4px;
+  transition: background 0.15s;
+}
+
+.btn-edit:hover {
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.btn-delete {
+  padding: 4px 10px;
+  font-size: 11px;
+  border: 1px solid #f09595;
+  border-radius: 6px;
+  background: transparent;
+  color: #a32d2d;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-delete:hover {
+  background: #fcebeb;
+}
+
+/* ===== MODAL ===== */
+/*
+  The overlay covers the entire screen with a semi-transparent
+  dark background. It uses position:fixed so it sits on top
+  of everything else.
+*/
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+/* .hidden hides any element — we toggle this class with JS */
+.hidden {
+  display: none !important;
+}
+
+.modal-box {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 24px;
+  width: 400px;
+  max-width: 95vw;
+}
+
+.modal-heading {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+/* ===== FORM ELEMENTS (inside modal) ===== */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.form-input:focus {
+  border-color: var(--green-mid);
+}
+
+/* Two inputs side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/* ===== SALES PAGE LAYOUT ===== */
+/*
+  Two columns: product picker takes remaining space,
+  cart panel is fixed at 320px wide.
+*/
+.sales-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* ===== PRODUCT PICKER PANEL ===== */
+.products-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-search {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Grid of product cards — 2 per row */
+.sales-product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+
+/* Each clickable product card */
+.product-pick-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.product-pick-card:hover {
+  border-color: var(--green-mid);
+  background: var(--green-light);
+}
+
+/* Greyed out when out of stock */
+.product-pick-card.out-of-stock {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pick-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.pick-cat {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.pick-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pick-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+.pick-qty {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ===== CART BOX ===== */
+.cart-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.cart-items {
+  padding: 10px 14px;
+  min-height: 140px;
+}
+
+.empty-msg {
+  color: var(--text-muted);
+  font-size: 13px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+/* One row in the cart */
+.cart-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item-row:last-child {
+  border-bottom: none;
+}
+
+.cart-item-name {
+  flex: 1;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* +/- quantity control */
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.qty-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-page);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  line-height: 1;
+  transition: background 0.1s;
+}
+
+.qty-btn:hover {
+  background: var(--green-light);
+  border-color: var(--green-mid);
+}
+
+.qty-display {
+  font-size: 13px;
+  min-width: 22px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.cart-item-subtotal {
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 65px;
+  text-align: right;
+}
+
+.cart-remove-btn {
+  background: none;
+  border: none;
+  color: #e24b4a;
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+/* ===== CART SUMMARY ===== */
+.cart-summary {
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-page);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+
+/* ===== RECEIPT BOX ===== */
+.receipt-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+/* Monospace font makes it look like a real thermal receipt */
+#receipt-content {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+.receipt-center {
+  text-align: center;
+}
+.receipt-divider {
+  border: none;
+  border-top: 1px dashed var(--border);
+  margin: 8px 0;
+}
+
+.receipt-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-total-line {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.receipt-actions .btn-primary,
+.receipt-actions .btn-secondary {
+  flex: 1;
+}
+
+/* ===== PRINT STYLES ===== */
+/*
+  These rules only apply when the user clicks Print.
+  We hide everything on the page EXCEPT the receipt.
+*/
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #receipt-content,
+  #receipt-content * {
+    visibility: visible;
+  }
+  #receipt-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    font-size: 13px;
+  }
+}
+
+/* ===== ANALYTICS PAGE ===== */
+.analytics-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analytics-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.analytics-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+/* ===== ANALYTICS HORIZONTAL BAR CHART ===== */
+/*
+  We build these ourselves in pure CSS —
+  no library needed for the simple bar charts.
+*/
+.an-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.an-bar-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  width: 110px;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.an-bar-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-page);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.an-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.an-bar-value {
+  font-size: 12px;
+  color: var(--text-muted);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ===== TOPBAR RIGHT CLUSTER ===== */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Small icon buttons (bell, dark mode toggle) */
+.icon-btn {
+  position: relative;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--bg-page);
+}
+
+/* Red badge on the bell showing count */
+.notif-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #e24b4a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bg-card);
+}
+
+/* Notification dropdown panel */
+.notif-wrapper {
+  position: relative;
+}
+
+.notif-panel {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  width: 280px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.notif-header {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-page);
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.notif-item:last-child {
+  border-bottom: none;
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.notif-empty {
+  padding: 16px 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ===== DARK MODE ===== */
+/*
+  When <body> has the class "dark", all these variables
+  override the light mode ones defined in :root.
+  Every element that uses var(--bg-card) etc. automatically
+  switches — we don't have to change any other CSS.
+*/
+body.dark {
+  --text-primary: #e8e6e0;
+  --text-muted: #9c9a92;
+  --bg-page: #1a1a18;
+  --bg-card: #242422;
+  --border: rgba(255, 255, 255, 0.09);
+  --green-light: #0d3326;
+}
+
+body.dark .sidebar {
+  background-color: #0a3d2e !important;
+}
+
+body.dark .nav-item {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+body.dark .nav-item.active,
+body.dark .nav-item:hover {
+  color: #ffffff !important;
+}
+
+body.dark .data-table tr:hover td {
+  background: #2a2a28;
+}
+
+body.dark .form-input {
+  background: #2a2a28;
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark .search-input {
+  background: #2a2a28;
+  color: var(--text-primary);
+}
+
+/* ===== RECEIPTS PAGE ===== */
+.receipt-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Each receipt card in the list */
+.receipt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: border-color 0.15s;
+}
+
+.receipt-card:hover {
+  border-color: var(--green-mid);
+}
+
+/* Green circle with receipt icon on the left */
+.receipt-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.receipt-card-info {
+  flex: 1;
+}
+
+.receipt-card-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.receipt-card-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.receipt-card-total {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-dark);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.receipt-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* Reprint modal receipt content — monospace like a real receipt */
+#reprint-content {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.7;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 4px;
+}
+
+/* ===== SIDEBAR LOGO UPLOAD BOX ===== */
+.sidebar-logo-box {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+
+.sidebar-logo-box:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* When an image is loaded, it fills the box completely */
+.sidebar-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* contain keeps full logo visible, no cropping */
+  border-radius: 0;
+  mix-blend-mode: screen; /* makes black background disappear on dark surfaces */
+  padding: 4px;
+}
+
+/* ===== USER ROLE BADGES ===== */
+.role-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.role-admin {
+  background: #eeedfe;
+  color: #3c3489;
+}
+.role-manager {
+  background: #e1f5ee;
+  color: #0f6e56;
+}
+.role-staff {
+  background: #faeeda;
+  color: #854f0b;
+}
+
+.status-active {
+  color: #3b6d11;
+  font-size: 12px;
+}
+.status-inactive {
+  color: #a32d2d;
+  font-size: 12px;
+}
